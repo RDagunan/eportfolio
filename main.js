@@ -1,35 +1,33 @@
-// Nav scrolled state
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
+const navigation = document.querySelector('.nav-links');
+const links = [...navigation.querySelectorAll('a')];
+const sections = links.map(link => document.querySelector(link.hash));
+const hero = document.querySelector('#hero');
 
-// Active nav link highlighting
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
+let activeLink;
+let updateScheduled = false;
 
-const sectionObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navLinks.forEach(link => {
-        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
-      });
-    }
-  });
-}, { rootMargin: '-40% 0px -55% 0px' });
+function updateNavigation() {
+  updateScheduled = false;
+  const readingLine = navigation.getBoundingClientRect().bottom + 36;
+  const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= readingLine);
+  const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+  const nextLink = atBottom && hero.getBoundingClientRect().bottom < 0 ? links.at(-1) : links[index];
 
-sections.forEach(s => sectionObserver.observe(s));
+  if (nextLink === activeLink) return;
 
-// Fade-up on scroll
-const fadeEls = document.querySelectorAll('.fade-up');
+  activeLink?.removeAttribute('aria-current');
+  nextLink?.setAttribute('aria-current', 'location');
+  activeLink = nextLink;
+}
 
-const fadeObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      fadeObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+function scheduleUpdate() {
+  if (updateScheduled) return;
+  updateScheduled = true;
+  window.requestAnimationFrame(updateNavigation);
+}
 
-fadeEls.forEach(el => fadeObserver.observe(el));
+window.addEventListener('scroll', scheduleUpdate, { passive: true });
+window.addEventListener('resize', scheduleUpdate);
+window.addEventListener('pageshow', scheduleUpdate);
+document.querySelector('.more-projects').addEventListener('toggle', scheduleUpdate);
+updateNavigation();

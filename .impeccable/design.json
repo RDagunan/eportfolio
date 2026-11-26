@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T06:11:22.055081+00:00",
+  "title": "Design System: Rechie G. Dagunan Portfolio",
+  "extensions": {
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Name and hero typography."
+      },
+      "heading": {
+        "displayName": "Heading",
+        "purpose": "Section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and controls."
+      }
+    },
+    "motion": [
+      {
+        "name": "button",
+        "value": "160ms ease",
+        "purpose": "Button color transitions."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "820px"
+      },
+      {
+        "name": "mobile",
+        "value": "640px"
+      },
+      {
+        "name": "narrow",
+        "value": "360px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action",
+      "html": "<a class=\"sample\" href=\"#\">View selected work</a>",
+      "css": ":host { --paper: #f7f7f1; --surface: #ffffff; --tint: #edf0e8; --portrait: #dce5d7; --ink: #1c2922; --muted: #4d5b51; --accent: #205441; --accent-hover: #143d2e; --panel: #17372b; --panel-detail: #224638; --panel-text: #f7f8ef; --panel-muted: #cee0d2; --line: #cdd5ca; --panel-line: #577b6a; --font-body: \"Inter\", system-ui, sans-serif; --font-display: \"Space Grotesk\", \"Inter\", system-ui, sans-serif; --radius: 14px; --button-radius: 8px; --header-height: 76px; --gutter: clamp(20px, 5vw, 64px); --section-space: clamp(64px, 8vw, 112px); font: 16px/1.65 var(--font-body); } .sample { display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 10px 18px; border: 1px solid transparent; border-radius: var(--button-radius); font: 700 14px var(--font-body); text-decoration: none; } .sample:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .sample { background: var(--accent); color: var(--surface); }"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action",
+      "html": "<a class=\"sample\" href=\"#\">Get in touch</a>",
+      "css": ":host { --paper: #f7f7f1; --surface: #ffffff; --tint: #edf0e8; --portrait: #dce5d7; --ink: #1c2922; --muted: #4d5b51; --accent: #205441; --accent-hover: #143d2e; --panel: #17372b; --panel-detail: #224638; --panel-text: #f7f8ef; --panel-muted: #cee0d2; --line: #cdd5ca; --panel-line: #577b6a; --font-body: \"Inter\", system-ui, sans-serif; --font-display: \"Space Grotesk\", \"Inter\", system-ui, sans-serif; --radius: 14px; --button-radius: 8px; --header-height: 76px; --gutter: clamp(20px, 5vw, 64px); --section-space: clamp(64px, 8vw, 112px); font: 16px/1.65 var(--font-body); } .sample { display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 10px 18px; border: 1px solid transparent; border-radius: var(--button-radius); font: 700 14px var(--font-body); text-decoration: none; } .sample:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .sample { border-color: var(--line); color: var(--accent); background: var(--paper); }"
+    },
+    {
+      "name": "Action on a dark surface",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Action on a dark surface",
+      "html": "<a class=\"sample\" href=\"#\">Email me</a>",
+      "css": ":host { --paper: #f7f7f1; --surface: #ffffff; --tint: #edf0e8; --portrait: #dce5d7; --ink: #1c2922; --muted: #4d5b51; --accent: #205441; --accent-hover: #143d2e; --panel: #17372b; --panel-detail: #224638; --panel-text: #f7f8ef; --panel-muted: #cee0d2; --line: #cdd5ca; --panel-line: #577b6a; --font-body: \"Inter\", system-ui, sans-serif; --font-display: \"Space Grotesk\", \"Inter\", system-ui, sans-serif; --radius: 14px; --button-radius: 8px; --header-height: 76px; --gutter: clamp(20px, 5vw, 64px); --section-space: clamp(64px, 8vw, 112px); font: 16px/1.65 var(--font-body); } .sample { display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 10px 18px; border: 1px solid transparent; border-radius: var(--button-radius); font: 700 14px var(--font-body); text-decoration: none; } .sample:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; } .sample { background: var(--panel-text); color: var(--panel); }"
+    },
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "description": "A row of section links with an underlined current destination.",
+      "html": "<nav aria-label=\"Example navigation\"><a href=\"#\" aria-current=\"location\">Work</a><a href=\"#\">Experience</a><a href=\"#\">About</a><a href=\"#\">Contact</a></nav>",
+      "css": ":host { --paper: #f7f7f1; --surface: #ffffff; --tint: #edf0e8; --portrait: #dce5d7; --ink: #1c2922; --muted: #4d5b51; --accent: #205441; --accent-hover: #143d2e; --panel: #17372b; --panel-detail: #224638; --panel-text: #f7f8ef; --panel-muted: #cee0d2; --line: #cdd5ca; --panel-line: #577b6a; --font-body: \"Inter\", system-ui, sans-serif; --font-display: \"Space Grotesk\", \"Inter\", system-ui, sans-serif; --radius: 14px; --button-radius: 8px; --header-height: 76px; --gutter: clamp(20px, 5vw, 64px); --section-space: clamp(64px, 8vw, 112px); font: 16px/1.65 var(--font-body); } nav { display: flex; flex-wrap: wrap; gap: 20px; background: var(--paper); } a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-weight: 600; text-decoration: none; } a[aria-current] { color: var(--accent); text-decoration: underline; text-underline-offset: .24em; }"
+    },
+    {
+      "name": "Technology label",
+      "kind": "chip",
+      "description": "A technology label on the dark project feature.",
+      "html": "<div><span>ESP32</span></div>",
+      "css": ":host { --paper: #f7f7f1; --surface: #ffffff; --tint: #edf0e8; --portrait: #dce5d7; --ink: #1c2922; --muted: #4d5b51; --accent: #205441; --accent-hover: #143d2e; --panel: #17372b; --panel-detail: #224638; --panel-text: #f7f8ef; --panel-muted: #cee0d2; --line: #cdd5ca; --panel-line: #577b6a; --font-body: \"Inter\", system-ui, sans-serif; --font-display: \"Space Grotesk\", \"Inter\", system-ui, sans-serif; --radius: 14px; --button-radius: 8px; --header-height: 76px; --gutter: clamp(20px, 5vw, 64px); --section-space: clamp(64px, 8vw, 112px); font: 16px/1.65 var(--font-body); } div { padding: 12px; background: var(--panel); color: var(--panel-text); } span { padding: 3px 9px; border: 1px solid var(--panel-line); border-radius: 6px; font-size: 12px; font-weight: 600; }"
+    },
+    {
+      "name": "Featured project",
+      "kind": "card",
+      "refersTo": "featured-project",
+      "description": "A distinct surface for a project contribution and its technical evidence.",
+      "html": "<article><strong>Automated Flood Control Gate</strong><p>Undergraduate capstone · Embedded systems</p></article>",
+      "css": ":host { --paper: #f7f7f1; --surface: #ffffff; --tint: #edf0e8; --portrait: #dce5d7; --ink: #1c2922; --muted: #4d5b51; --accent: #205441; --accent-hover: #143d2e; --panel: #17372b; --panel-detail: #224638; --panel-text: #f7f8ef; --panel-muted: #cee0d2; --line: #cdd5ca; --panel-line: #577b6a; --font-body: \"Inter\", system-ui, sans-serif; --font-display: \"Space Grotesk\", \"Inter\", system-ui, sans-serif; --radius: 14px; --button-radius: 8px; --header-height: 76px; --gutter: clamp(20px, 5vw, 64px); --section-space: clamp(64px, 8vw, 112px); font: 16px/1.65 var(--font-body); } article { padding: clamp(24px, 4vw, 56px); border-radius: var(--radius); background: var(--panel); color: var(--panel-text); } strong { font: 700 32px/1.07 var(--font-display); } p { margin: 9px 0 0; color: var(--panel-muted); font-size: 14px; }"
+    }
+  ],
+  "narrative": {
+    "overview": "The portfolio uses a light canvas and strong typography for quick reading. The portrait and featured project carry the largest blocks of color. The project summaries, experience, and technical skills use aligned type and horizontal rules."
+  }
+}
